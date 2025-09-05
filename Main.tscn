@@ -1,0 +1,48 @@
+[gd_scene load_steps=4 format=3 uid="uid://blb3ea51fjbq8"]
+
+[ext_resource type="PackedScene" uid="uid://b74lew67rft8t" path="res://Background.tscn" id="1_background"]
+[ext_resource type="Script" uid="uid://bl6veogob8t2p" path="res://MysteryBoxController.gd" id="2_controller"]
+
+[sub_resource type="Theme" id="Theme_1"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_1")
+script = ExtResource("2_controller")
+
+[node name="Background" parent="." instance=ExtResource("1_background")]
+layout_mode = 1
+
+[node name="MysteryButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -150.0
+offset_right = 150.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+custom_minimum_size = Vector2(300, 300)
+focus_mode = 0
+theme_override_colors/font_hover_color = Color(1, 1, 1, 0)
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_colors/font_pressed_color = Color(1, 1, 1, 0)
+theme_override_font_sizes/font_size = 1
+flat = true
+
+[node name="AudioContext" type="Node" parent="."]
+
+[node name="TickPlayer" type="AudioStreamPlayer" parent="AudioContext"]
+volume_db = -20.0
+
+[node name="DingPlayer" type="AudioStreamPlayer" parent="AudioContext"]
+volume_db = -10.0

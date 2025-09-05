@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3 uid="uid://b74lew67rft8t"]
+
+[ext_resource type="Shader" uid="uid://ba5txg8s8blw5" path="res://background_shader.gdshader" id="1_shader"]
+[ext_resource type="Script" uid="uid://d1ay62ajo18qn" path="res://BackgroundController.gd" id="2_script"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1"]
+shader = ExtResource("1_shader")
+shader_parameter/time = 0.0
+shader_parameter/resolution = Vector2(1920, 1080)
+shader_parameter/void_intensity = 0.3
+shader_parameter/spiral_speed = 0.5
+
+[node name="Background" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_script")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_1")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MysticalAudioPlayer" type="AudioStreamPlayer" parent="."]
+volume_db = -10.0
+autoplay = true
